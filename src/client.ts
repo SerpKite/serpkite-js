@@ -127,7 +127,7 @@ export interface VerticalMethod<P, R> {
 
 type Method = "GET" | "POST" | "PATCH" | "DELETE";
 
-/** Minimum per-attempt timeout of the AI assistant methods: answers take 10-90 s. */
+/** Minimum per-attempt timeout of the AI assistant methods: answers take 10-120 s. */
 export const ASSISTANT_TIMEOUT_MS = 120_000;
 
 /** Task states after which `waitForCrawl` and `waitResearch` return. */
@@ -219,7 +219,7 @@ export class SerpKite {
 
   // ── AI assistants ─────────────────────────────────────────────────────
   // Billed even when the response is lost: retried only on 429 (failed, refused and empty
-  // answers are free), and each attempt waits at least 120 s (answers take 10-90 s).
+  // answers are free), and each attempt waits at least 120 s (answers take 10-120 s).
 
   /**
    * Ask ChatGPT as a logged-out user: the answer (`text`, `markdown`), cited `sources`,

@@ -280,7 +280,7 @@ console.log(serp.ai_overview?.text, serp.ai_overview?.sources);
 
 - Prices per answer: ChatGPT 4, Gemini 3, Copilot 3, AI Mode 2, Brave AI 2 credits (the same in
   batches; `max_age` cache hits half). Failed, refused and empty answers are free.
-- Answers take 10-90 s: these methods wait at least `ASSISTANT_TIMEOUT_MS` (120 s) per attempt
+- Answers take 10-120 s: these methods wait at least `ASSISTANT_TIMEOUT_MS` (120 s) per attempt
   unless you pass `timeoutMs`, and are retried only on `429` (a lost response is still billed).
 - `web_search` (default `true`) is ChatGPT only; `language` isn't taken by ChatGPT.
 - Run many prompts through `batches.create({ endpoint: "chatgpt", requests: [{ prompt }, …] })`, or

@@ -124,7 +124,7 @@ describe("AI assistants", () => {
     expect(r.seen.length).toBe(2);
   });
 
-  test("waits past the client timeout (answers take up to 90 s)", async () => {
+  test("waits past the client timeout (answers take up to 118 s)", async () => {
     expect(ASSISTANT_TIMEOUT_MS).toBeGreaterThanOrEqual(100_000);
     let aborted = false;
     const slow = (async (_: string, init?: RequestInit) => {
