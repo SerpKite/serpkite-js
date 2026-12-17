@@ -116,7 +116,7 @@ vertical-specific extras and `meta` (`request_id`, `credits_used`, `cached`, `la
 | `batches.wait(id, options?)` | polls `GET /v1/batches/{id}` | batch id or entry | `Batch` (`done` or `failed`) |
 
 Common `SearchParams`: `q` (required), `country` (default `us`), `language` (default `en`),
-`location`, `uule`, `num` (10, or 100 for the depth bundle), `page` (1-10), `time`
+`location`, `uule`, `num` (10, up to 100 for depth; Google web search shows about 30), `page` (1-10), `time`
 (`hour`|`day`|`week`|`month`|`year`), `tbs`, `device` (`desktop`|`mobile`), `safe`, `autocorrect`,
 `format` (`json`|`markdown`|`compact`), `fields`, `include_content` (0-5), `ads`, `max_age`,
 `engine`, `include_answer` (`search` and `news`).
@@ -153,7 +153,7 @@ console.log(doc.metadata.title, doc.markdown);
 
 // Where does a domain rank?
 const r = await sk.rank({ q: "espresso machine", domain: "example.com" });
-console.log(r.position ?? "not in top 100");
+console.log(r.position ?? `not in the top ${r.checked}`);
 
 // Account balance
 const { balance, month } = await sk.account();
@@ -399,7 +399,7 @@ const watch = await sk.monitors.create({
 await sk.monitors.update(watch.id, { metadata: null });
 ```
 
-Each search run costs what its search costs (1 credit per 10 results, `num` 100 is 7; empty and failed runs are free) and POSTs only results it
+Each search run costs what its search costs (1 credit per 10 results, at most 3 on Google web search; empty and failed runs are free) and POSTs only results it
 hasn't seen before (among the top `num`) as a `monitor.results` webhook. `webhook_url` is optional:
 without one, read new results from `monitors.runs`. `active: false` creates a monitor paused; after 10
 failed runs in a row it pauses itself (`last_status: "paused"`) and `update(id, { active: true })`

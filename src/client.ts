@@ -49,7 +49,7 @@ import type {
   WebpageResponse,
 } from "./types";
 
-export const VERSION = "0.10.0";
+export const VERSION = "0.11.0";
 export const DEFAULT_BASE_URL = "https://api.serpkite.com";
 
 export interface SerpKiteOptions {
@@ -237,7 +237,10 @@ export class SerpKite {
   /** Brave Search's AI answer: cited sources, the searches it ran and products. 2 credits. */
   readonly braveAi = this.#assistant<AssistantParams>("/v1/brave_ai");
 
-  /** Position of `domain` for keyword `q` in the top `num` results (default 100). */
+  /**
+   * Position of `domain` for keyword `q` in the top `num` results (default 100;
+   * Google shows about 30 at most, see `meta.depth_limited`).
+   */
   rank(params: RankParams, options?: RequestOptions): Promise<RankResponse> {
     return this.request({ method: "POST", path: "/v1/rank", body: params, options });
   }
